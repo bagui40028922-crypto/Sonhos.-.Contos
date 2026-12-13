@@ -11,7 +11,10 @@
         </p>
 
         <nav class="rodape-navegacao" aria-label="Navegação do rodapé">
-            <a href="index.html">Início</a> <a href="paginas.html">Explorar</a>
+            <a href="index.html">Início</a>
+        </nav>
+        <nav class="rodape-viagem" aria label="Navegação do rodapé">
+            <a href="rodape.html"">Explorar</a>
         </nav>
 
         <p class="rodape-copyright">
@@ -57,6 +60,10 @@
 
 .rodape-navegacao a {
     color: #FFFFFF;
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
 }
 .rodape-copyright {
     color: #EAF0F7;
@@ -74,10 +81,21 @@ nav.rodape-navegacao {
     width: 100%;
     gap: 12px; }
 
+nav.rodape-viagem {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center;
+    width: 100%;
+    gap: 12px; }
+
 .rodape-navegacao a + a {
     border-left: 2px solid #D5A65A;
     padding-left: 12px; }
 
 .rodape-navegacao a:hover {
+    color: #D5A65A; }
+
+.rodape-viagem a:hover {
     color: #D5A65A; }
 </style>
