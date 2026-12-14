@@ -37,4 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "#rodape",
         "componentes/rodape.html"
     );
+
+    carregarComponente(
+        "#menu",
+        "componentes/menu-btn.html"
+    );
 });
