@@ -1,1 +1,30 @@
 
+<header class="barra-navegacao">
+    <h1 class="logo">Bem-vindo a <span class="dourado">Mirabilia</span></h1>
+<nav id="inicio" class="navbar">
+    <button class="menu-btn" aria-label="Abrir menu">
+        <span class="menu-icon">
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <div class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="biblioteca.html">Curiosidades</a>
+        <a href="#sobre">Sobre</a>
+    </div>
+</nav>
+</header>
+
+<script>
+    const botaoMenu =
+document.querySelector(".menu-btn");
+    const linksMenu =
+document.querySelector(".nav-links");
+
+botaoMenu.addEventListener("click", function() {
+linksMenu.classList.toggle("aberto");
+ });
+
+</script>
