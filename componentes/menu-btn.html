@@ -28,3 +28,78 @@ linksMenu.classList.toggle("aberto");
  });
 
 </script>
+
+<style>
+
+.nav-links {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0 18px;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, visibility 0.4s ease;
+    position: fixed;
+    top: 80px;
+    right: 10px;
+    width: 280px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(20, 74, 0.15);
+    z-index: 1000;
+}
+
+.nav-links.aberto {
+    max-height: 300px;
+    opacity: 1;
+    visibility: visible;
+    padding: 18px;
+}
+
+.nav-links a {
+    display: block;
+    padding: 16px 14px;
+    font-size: 17px;
+    color: #263445;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-links a:hover {
+    background-color: #EAF0F7;
+    color: #3569A8;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 29px;
+    right: 10px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+.menu-icon span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: #142B4A;
+    border-radius: 2px;
+}
+.menu-icon span:last-child {
+    width: 17px;}
+    
+</style>
