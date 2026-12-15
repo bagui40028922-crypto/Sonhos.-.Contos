@@ -19,6 +19,24 @@ async function carregarComponente(seletor, arquivo) {
 
         elemento.innerHTML = conteudo;
 
+        if (seletor === "#menu") {
+            const botaoMenu =
+        elemento.querySelector(".menu-btn");
+            const linksMenu =
+       elemento.querySelector(".nav-links");
+
+            if (botaoMenu && linksMenu) {
+
+        botaoMenu.addEventListener("click",
+        function() {
+
+        linksMenu.classList.toggle("aberto");
+        });
+            } else {
+                console.error("Botão ou links do menu não encontrados.");
+            }
+        }
+
     } catch (erro) {
         console.error(
             `Erro ao carregar o componente ${seletor}:`,
