@@ -17,18 +17,7 @@
 </nav>
 </header>
 
-<script>
-    
-    const botaoMenu =
-document.querySelector(".menu-btn");
-    const linksMenu =
-document.querySelector(".nav-links");
 
-botaoMenu.addEventListener("click", function() {
-linksMenu.classList.toggle("aberto");
- });
-
-</script>
 
 <style>
 
@@ -57,6 +46,7 @@ button:hover {
 
     
 .barra-navegacao {
+    height: 64px;
     background: #142B4A;
     display: flex;
     justify-content: space-between;
@@ -164,6 +154,9 @@ button:hover {
         width: 80vw;
         padding-left: 18px;
         padding-right: 18px;
+    }
+    .barra-navegacao {
+        height: 56px; 
     }
 }
 
