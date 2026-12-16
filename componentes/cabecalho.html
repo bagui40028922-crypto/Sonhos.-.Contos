@@ -29,6 +29,146 @@ para descobrir.</h1>
 
 <style>
 
+body {
+    background-color: #FFFFFF;
+    color: #243447;
+    font-family: "Arial", sans-serif; 
+}
+.dourado {
+    color: #D5A84B;
+}
+button {
+    background: #142B4A;
+    color: #FFFFFF;
+    border: 1px solid #D5A65A;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+button:hover {
+    background-color: #263445;
+    border-color: #D5A65A;
+}
+
+    
+.barra-navegacao {
+    height: 64px;
+    background: #142B4A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 25px;
+}
+.logo {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+}
+.barra-navegacao nav {
+    display: flex;
+    gap: 20px;
+}
+.barra-navegacao a {
+    color: white;
+    text-decoration: none;}
+
+.barra-navegacao a:hover {
+    color: #81d4fa;
+}
+
+.nav-links {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0 18px;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, visibility 0.4s ease;
+    position: fixed;
+    top: 80px;
+    right: 10px;
+    width: 280px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(20, 74, 0.15);
+    z-index: 1000;
+}
+
+.nav-links.aberto {
+    max-height: 300px;
+    opacity: 1;
+    visibility: visible;
+    padding: 18px;
+}
+
+.nav-links a {
+    display: block;
+    padding: 16px 14px;
+    font-size: 17px;
+    color: #263445;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-links a:hover {
+    background-color: #EAF0F7;
+    color: #3569A8;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 29px;
+    right: 10px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+.menu-icon span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: #142B4A;
+    border-radius: 2px;
+}
+.menu-icon span:last-child {
+    width: 17px;}
+
+@media (max-width: 1000px) {
+    .nav-links {
+        width: 0;
+        right: 50%;
+        transform: translateX(50%);
+        padding-left: 0;
+        padding-right: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, width 0.4s ease;
+    }
+    .nav-links.aberto {
+        width: 80vw;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    .barra-navegacao {
+        height: 56px; 
+    }
+}
+
+
 .htres {
   color: #D5A65A; }
 
