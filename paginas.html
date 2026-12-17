@@ -142,6 +142,169 @@
     
 </style>
 
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    const c = document.querySelector(".carrossel");
+    const anterior = document.querySelector(".anterior");
+    const proximo = document.querySelector(".proximo");
+    const pausa = document.querySelector(".controle-carrossel");
+    const janela = document.querySelector(".janela-historia");
+
+    if (!c || !anterior || !proximo || !pausa || !janela) return;
+
+    const itens = [...c.querySelectorAll(".item-carrossel")];
+    if (itens.length < 2) return;
+
+    const total = itens.length;
+    const copiar = item => {
+        const copia = item.cloneNode(true);
+        copia.dataset.copia = "sim";
+        return copia;
+    };
+
+    const copiaFim = copiar(itens[total - 1]);
+    const copiaInicio = copiar(itens[0]);
+    c.prepend(copiaFim);
+    c.append(copiaInicio);
+
+    let atual = 0;
+    let ocupado = false;
+    let destinoPendente = null;
+    let timerFim, timerAuto;
+    let tocando = true;
+    let retomar = false;
+
+    function centralizar(item, suave = true) {
+        const caixa = c.getBoundingClientRect();
+        const foto = item.getBoundingClientRect();
+        const esquerda = c.scrollLeft + foto.left - caixa.left
+            - (c.clientWidth - foto.width) / 2;
+
+        c.scrollTo({
+            left: esquerda,
+            behavior: suave ? "smooth" : "auto"
+        });
+    }
+
+    function destacar(item) {
+        c.querySelectorAll(".item-carrossel")
+            .forEach(i => i.classList.remove("ativo"));
+        item.classList.add("ativo");
+    }
+
+    function finalizar() {
+        if (!destinoPendente) return;
+
+        clearTimeout(timerFim);
+        const destino = destinoPendente;
+        destinoPendente = null;
+
+        if (destino === copiaInicio || destino === copiaFim) {
+            c.classList.add("sem-salto");
+
+            const original = destino === copiaInicio 
+                ? itens[0]
+                : itens[total - 1];
+
+            destacar(original);
+            centralizar(original, false);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    c.classList.remove("sem-salto");
+                });
+            });
+        }
+            
+
+    
+
+        ocupado = false;
+    }
+
+    c.addEventListener("scrollend", finalizar);
+    c.addEventListener("scroll", () => {
+        if (!destinoPendente) return;
+        clearTimeout(timerFim);
+        timerFim = setTimeout(finalizar, 150);
+    });
+
+    function mover(direcao) {
+        if (ocupado) return;
+
+        ocupado = true;
+        atual = (atual + direcao + total) % total;
+
+        const destino = direcao === 1 && atual === 0
+            ? copiaInicio
+            : direcao === -1 && atual === total - 1
+                ? copiaFim
+                : itens[atual];
+
+        destinoPendente = destino;
+        destacar(destino);
+        centralizar(destino);
+    }
+
+    anterior.addEventListener("click", () => mover(-1));
+    proximo.addEventListener("click", () => mover(1));
+
+    function reproduzir() {
+        clearInterval(timerAuto);
+        tocando = true;
+        pausa.textContent = "Pausar animação";
+        pausa.setAttribute("aria-pressed", "false");
+        timerAuto = setInterval(() => mover(1), 5000);
+    }
+
+    function pausar() {
+        clearInterval(timerAuto);
+        tocando = false;
+        pausa.textContent = "Retomar animação";
+        pausa.setAttribute("aria-pressed", "true");
+    }
+
+    pausa.addEventListener("click", () => {
+        tocando ? pausar() : reproduzir();
+    });
+
+    c.addEventListener("click", e => {
+        const botao = e.target.closest(".capa-historia");
+        if (!botao || !c.contains(botao)) return;
+
+        const item = botao.closest(".item-carrossel");
+        const img = botao.querySelector("img");
+        const titulo = item?.querySelector("h3");
+        if (!img || !titulo) return;
+
+        document.querySelector(".imagem-ampliada").src =
+            img.currentSrc || img.src;
+        document.querySelector(".imagem-ampliada").alt = img.alt;
+        document.querySelector(".titulo-ampliado").textContent =
+            titulo.textContent;
+
+        retomar = tocando;
+        pausar();
+        janela.showModal();
+    });
+
+    document.querySelector(".fechar-janela")
+        ?.addEventListener("click", () => janela.close());
+
+    janela.addEventListener("close", () => {
+        if (retomar) reproduzir();
+        retomar = false;
+    });
+
+    destacar(itens[0]);
+    centralizar(itens[0], false);
+    reproduzir();
+});
+
+</script>
+
+
 <script src="js/componentes.js"></script>
 
 
