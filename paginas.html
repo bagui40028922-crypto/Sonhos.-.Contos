@@ -55,6 +55,93 @@
     </section>
 
     <div id="rodape"></div>
+
+<style>
+
+
+.item-carrossel {
+    flex: 0 0 45%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0;
+    opacity: 0.65;
+    transform: scale(0.72);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    scroll-snap-align: center;
+}
+.capa-historia {
+    display: block;
+    width: 80%;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+}
+.capa-historia img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: inherit;
+}
+.item carrossel h3 {
+    margin: 12px 0 0;
+    text-align: center;
+}
+.seta-carrossel {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 16px;
+    border: none;
+    border-radius: 50%;
+    background-color: #142B4A;
+    color: #FFFFFF;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.seta-carrossel:hover {
+    background-color: #3569A8;
+    transform: scale(1.06);
+}
+.controle-carrossel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: 1px solid #142B4A;
+    border-radius: 24px;
+    background-color: #142B4A;
+    color: #FFFFFF;
+    font-size: 14px;
+    cursor: pointer:
+    transition: background-color 0.2s ease;
+}
+.controle-carrossel:hover {
+    background-color: #3569AB;
+}
+.seta-carrossel:focus-visible,
+.controle-carrossel:focus-visible {
+    outline: 3px solid #3569A8;
+    outline-offset: 3px;
+}
+.item-carrossel.ativo {
+    opacity: 1;
+    transform: scale(0.92);
+}
+
+.carrossel.sem-salto {
+    scroll-behavior: auto !important;
+}
+    
+</style>
+
 <script src="js/componentes.js"></script>
 
 
