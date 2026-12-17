@@ -1,40 +1,60 @@
 <div id="cabecalho"></div>
 
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Explore curiosidades e descubra novos conhecimentos."
-    >
-
-    <title>Contos &amp; Sonhos</title>
-
-    <script src="js/componentes.js" defer></script>
-</head>
-
-<body>
-
-    <div id="cabecalho"></div>
-
-    <main id="conteudo-principal">
-        <!-- O conteúdo específico desta página será inserido aqui. -->
-    </main>
+<section class="secao-destaques">
+    <h2>Curiosidades em destaques</h2>
+    <div class="carrossel-container">
+        <button class="seta-carrossel anterior" type="button" aria-label="História anterior">
+            &#10094;
+        </button>
+        <div class="carrossel">
+            <article class="item-carrossel ativo">
+                <button class="capa-historia" type="button" aria-label="Ampliar capa de O hospital">
+                    <img src="A Jangada ao Pôr do Sol.png" alt="Capa da história A jangada">
+                </button>
+                <h3>O hospital</h3>
+                </article>
+                <article class="item-carrossel">
+                    <button class="capa-historia" type="button" aria-label="Ampliar segunda imagem provisória">
+                        <img src="722335227763041508.jpg" alt="Imagem ilustrada">
+                    </button>
+                    <h3>Imagem ilustrativa</h3>
+                </article>
+                <article class="item-carrossel">
+                    <button class="capa-historia" type="button" aria-label="Ampliar terceira imagem provisória">
+                        <img src="1146447648910460008.jpg" alt="Imagem ilustrada provisória">
+                    </button>
+                    <h3>Imagem ilustrativa</h3>
+                </article>
+                <article class="item-carrossel">
+                    <button class="capa-historia" type="button" aria-label="Ampliar quarta imagem provisória">
+                        <img src="O Último Sonhador sob a Lua.png" alt="Imagem ilustrada provisória">
+                    </button>
+                    <h3>Imagem ilustrada</h3>
+                </article>
+                <article class="item-carrossel">
+                    <button class="capa-historia" type="button" aria-label="Ampliar quinta imagem provisória">
+                        <img src="A Última Parada no Lago.png" alt="Imagem ilustrada provisória">
+                    </button>
+                    <h3>Imagem ilustrada</h3>
+                </article>
+                <article class="item-carrossel">
+                    <button class="capa-historia" type="button" aria-label="Ampliar quinta imagem provisória">
+                        <img src="1125970344351886802.jpg" alt="Imagem ilustrada provisória">
+                    </button>
+                </article>
+            </div>
+            <button class="seta-carrossel proximo" type="button" aria-label="Próxima história">
+                &#10095;
+            </button>
+        </div>
+        <button
+            class="controle-carrossel"
+            type="button">
+            Pausar animação
+        </button>
+    </section>
 
     <div id="rodape"></div>
-
-</body>
-
-</html>
 <script src="js/componentes.js"></script>
 
 
